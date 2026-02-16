@@ -1,4 +1,6 @@
 # SkipEditorObjects Changelog
+## v1.2.2
+- Port to GD 2.2081.
 ## v1.2.1
 - Fix a typo in the changelog.
 - Refactor a small thing.
