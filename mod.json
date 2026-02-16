@@ -57,13 +57,9 @@
 			"resources/*.txt"
 		]
 	},
-	"incompatibilities": [
-		{
-			"id": "iandyhd3.hideeditorobjects",
-			"version": "*",
-			"importance": "breaking"
-		}
-	],
+	"incompatibilities": {
+		"iandyhd3.hideeditorobjects": ">=1.0.0"
+	},
 	"issues": {
 		"url": "https://discord.com/channels/911701438269386882/1205523212444639292",
 		"info": "Ping me <cl>(@erymanthus)</c> in the Geode SDK Discord server's <cl>#help</c> channel if you need help. <cr>DMs are NOT accepted.</c>"
