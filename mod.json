@@ -47,6 +47,12 @@
 			"name": "Click me to refresh your Skipped Objects!",
 			"description": "<cy>(Hopefully.)</c>",
 			"type": "custom:refresh"
+		},
+		"doNotSkipUnlistedObjects": {
+			"name": "Do Not Skip Unlisted Objects",
+			"description": "Don't skip/hide Object IDs that RobTop has hidden from vanilla GD and brought back by <cl>legowiifun's Unlisted Objects in Editor mod</c>.\n\n<co>Double-check below if you have the mod installed in the first place! If you don't, this setting won't (and shouldn't) do anything.\n\n<mod:legowiifun.unlisted_objects_in_editor>",
+			"type": "bool",
+			"default": false
 		}
 	},
 	"resources": {

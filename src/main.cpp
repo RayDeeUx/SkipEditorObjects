@@ -11,6 +11,10 @@
 #define MOD_IS_ENABLED Mod::get()->getSettingValue<bool>("enabled")
 #define GET_MANAGER Manager* manager = Manager::getSharedInstance();
 #define ADD_SETTINGS_BUTTON (void) Mod::get()->registerCustomSettingType
+#define DONT_SKIP_UNLISTED Mod::get()->getSettingValue<bool>("doNotSkipUnlistedObjects")
+
+// numbers yoinked from https://raw.githubusercontent.com/legowiifun/Geometry-Dash-Unlisted-Objects-in-Editor/refs/heads/main/src/hooks/UnlistedObjectsUI.cpp and parsed into ascending order with help from Deepseek
+static const std::set<int> unlistedObjects = { 9, 29, 30, 34, 40, 61, 88, 89, 98, 104, 105, 142, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 191, 193, 195, 196, 198, 199, 243, 244, 247, 248, 249, 250, 251, 252, 253, 254, 289, 291, 299, 301, 309, 311, 315, 317, 321, 323, 331, 333, 337, 339, 343, 345, 353, 355, 363, 364, 365, 366, 367, 368, 369, 370, 393, 397, 398, 399, 421, 422, 425, 426, 446, 447, 461, 462, 463, 464, 465, 466, 483, 484, 492, 493, 651, 652, 665, 666, 667, 709, 710, 711, 712, 720, 725, 726, 727, 728, 729, 737, 744, 746, 747, 748, 768, 886, 887, 900, 915, 989, 991, 993, 1561, 1562, 1563, 1564, 1565, 1566, 1567, 1568, 1569, 1931, 1964, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2808, 2809, 2810, 2811, 2812, 2813, 2814, 2815, 2816, 2817, 2818, 2819, 2820, 2821, 2822, 2823, 2824, 2825, 2826, 2827, 2828, 2829, 2830, 2831, 2832, 2833, 2834, 2835, 2836, 2837, 3655, 3800 };
 
 using namespace geode::prelude;
 
@@ -29,7 +33,7 @@ i didn't include any object IDs in here by default
 don't worry, the mod won't read any lines that arent exclusively numbers
 +—————————————————————————————————————————— HOWEVER! ————————————————————————————————————————————+
 |   If you have Object Groups by RaZoom installed, and then specify an ID as part of an object   |
-|    group, *that object ID will NOT be skipped!* Please see the following tutorial for more:    |
+|	group, *that object ID will NOT be skipped!* Please see the following tutorial for more:	|
 |   https://github.com/RazoomGD/geode-object-groups/tree/main/Configuring%20Object%20Groups.md   |
 +————————————————————————————————————————— END NOTICE ———————————————————————————————————————————+
 have fun!
@@ -60,6 +64,7 @@ class $modify(MyEditButtonBar, EditButtonBar) {
 		}
 		GET_MANAGER
 		IF_VECTOR_EMPTY_RETURN EditButtonBar::loadFromItems(p0, p1, p2, p3);
+		const bool dontSkipUnlisted = DONT_SKIP_UNLISTED;
 		const auto newArray = CCArray::create();
 		for (CCObject* object : CCArrayExt<CCObject*>(p0)) {
 			const auto theObject = typeinfo_cast<CreateMenuItem*>(object);
@@ -76,7 +81,9 @@ class $modify(MyEditButtonBar, EditButtonBar) {
 				const auto gameObject = typeinfo_cast<GameObject*>(buttonSprite->getChildren()->objectAtIndex(j));
 				if (!gameObject) continue;
 				customObjectFound = false;
-				if (const int id = gameObject->m_objectID; VECTOR_DOES_CONTAIN_ID) continue;
+				if (const int id = gameObject->m_objectID; VECTOR_DOES_CONTAIN_ID) {
+					if (!dontSkipUnlisted || !std::ranges::binary_search(unlistedObjects.begin(), unlistedObjects.end(), gameObject->m_objectID)) continue;
+				}
 				newArray->addObject(object);
 			}
 			if (customObjectFound) newArray->addObject(object); // skip custom objects
