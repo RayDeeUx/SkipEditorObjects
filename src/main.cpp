@@ -33,7 +33,7 @@ i didn't include any object IDs in here by default
 don't worry, the mod won't read any lines that arent exclusively numbers
 +—————————————————————————————————————————— HOWEVER! ————————————————————————————————————————————+
 |   If you have Object Groups by RaZoom installed, and then specify an ID as part of an object   |
-|	group, *that object ID will NOT be skipped!* Please see the following tutorial for more:	|
+|	group, *that object ID will NOT be skipped!* Please see the following tutorial for more: |
 |   https://github.com/RazoomGD/geode-object-groups/tree/main/Configuring%20Object%20Groups.md   |
 +————————————————————————————————————————— END NOTICE ———————————————————————————————————————————+
 have fun!
@@ -50,7 +50,6 @@ have fun!
 }
 
 class $modify(MyEditButtonBar, EditButtonBar) {
-
 /*
 	proof of consent for code adaptation and re-use:
 	https://discord.com/channels/911701438269386882/911702535373475870/1229471210581000233
@@ -72,10 +71,10 @@ class $modify(MyEditButtonBar, EditButtonBar) {
 				newArray->addObject(object);
 				continue;
 			}
-			
+
 			const auto buttonSprite = typeinfo_cast<ButtonSprite*>(theObject->getChildren()->objectAtIndex(0));
 			if (!buttonSprite) continue;
-			
+
 			bool customObjectFound = true;
 			for (int j = 0; j < buttonSprite->getChildrenCount(); j++) {
 				const auto gameObject = typeinfo_cast<GameObject*>(buttonSprite->getChildren()->objectAtIndex(j));
@@ -116,8 +115,9 @@ class $modify(MyEditorUI, EditorUI) {
 		if (!MOD_IS_ENABLED || LOADER_LOADED("iandyhd3.hideeditorobjects")) return result;
 		GET_MANAGER
 		IF_VECTOR_EMPTY_RETURN result;
-		if ((id == 914 || id == 1615) && VECTOR_DOES_CONTAIN_ID)
+		if ((id == 914 || id == 1615) && VECTOR_DOES_CONTAIN_ID) {
 			return CreateMenuItem::create(CCSprite::create("blank.png"_spr), nullptr, nullptr, nullptr); // return nonexistent sprite to bait previous function hook to hide the button
+		}
 		return result;
 	}
 };

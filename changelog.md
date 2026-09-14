@@ -1,4 +1,6 @@
 # SkipEditorObjects Changelog
+## v1.2.5
+- Minor refactors.
 ## v1.2.4
 - Attempt slightly more flexible interoperability with <cl>legowiifun's Unlisted Objects in Editor mod</c>.
 ## v1.2.2 and v1.2.3
