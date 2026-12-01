@@ -1,6 +1,8 @@
 # SkipEditorObjects Changelog
 ## v1.2.6
 - 2.2091 as a game update was a net negative.
+- Due to technical changes, EditorTab API is now required to use this mod.
+  - As such, compatibility between SkipEditorObjects and the inevitable 2.2091 port of Object Groups is uncertain and may be unstable.
 ## v1.2.5
 - Minor refactors.
 ## v1.2.4
