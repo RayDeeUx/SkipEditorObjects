@@ -23,8 +23,9 @@ $on_mod(Loaded) {
 	ADD_SETTINGS_BUTTON("resourcedir", &MyButtonSettingV3::parse);
 	ADD_SETTINGS_BUTTON("refresh", &MyButtonSettingV3::parse);
 	// code adapted with permission from dialouge handler original author thesillydoggo: https://discord.com/channels/911701438269386882/911702535373475870/1212633554345918514
-	const auto path = geode::utils::string::pathToString(Mod::get()->getConfigDir() / "custom.txt");
-	if (!std::filesystem::exists(path)) {
+	const auto path = (Mod::get()->getConfigDir() / "custom.txt").toStdPath().unwrapOr(std::filesystem::path{});
+	std::error_code ec;
+	if (!std::filesystem::exists(path, ec)) {
 	std::string content = R"(hello there
 this is the text file where you add object IDs
 separate object IDs by new lines like you see in this file
@@ -38,14 +39,14 @@ don't worry, the mod won't read any lines that arent exclusively numbers
 +————————————————————————————————————————— END NOTICE ———————————————————————————————————————————+
 have fun!
 --raydeeux)";
-		(void) utils::file::writeString(path, content);
+		(void) utils::file::writeString(asp::fs::Path::fromStdPath(path), content);
 	}
 	const std::string& fileToParseSetting = Mod::get()->getSettingValue<std::string>("fileToParse");
 	if (!Utils::checkIfFileToParseExists(fileToParseSetting)) Utils::initVector(false, true);
-	else Utils::initVector(false, true, Mod::get()->getResourcesDir() / fmt::format("{}.txt", fileToParseSetting));
+	else Utils::initVector(false, true, (Mod::get()->getResourcesDir() / fmt::format("{}.txt", fileToParseSetting)).toStdPath().unwrapOr(std::filesystem::path{}));
 	listenForSettingChanges<std::string>("fileToParse", [](const std::string& fileToParse) {
 		if (!Utils::checkIfFileToParseExists(fileToParse)) Utils::initVector(true, false);
-		else Utils::initVector(true, false, Mod::get()->getResourcesDir() / fmt::format("{}.txt", fileToParse));
+		else Utils::initVector(true, false, (Mod::get()->getResourcesDir() / fmt::format("{}.txt", fileToParse)).toStdPath().unwrapOr(std::filesystem::path{}));
 	});
 }
 

@@ -39,7 +39,7 @@ public:
 		if (filler == "Skipped") {
 			const std::string& fileToParse = Mod::get()->getSettingValue<std::string>("fileToParse");
 			if (!Utils::checkIfFileToParseExists(fileToParse)) Utils::initVector(true, false);
-			else Utils::initVector(true, false, Mod::get()->getResourcesDir() / fmt::format("{}.txt", fileToParse));
+			else Utils::initVector(true, false, (Mod::get()->getResourcesDir() / fmt::format("{}.txt", fileToParse)).toStdPath().unwrapOr(std::filesystem::path{}));
 			return;
 		}
 		if (filler == "Config") return (void) file::openFolder(Mod::get()->getConfigDir());

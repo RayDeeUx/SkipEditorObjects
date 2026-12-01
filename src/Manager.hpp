@@ -1,5 +1,7 @@
 #pragma once
 
+#include <asp/fs/std.hpp>
+
 class Manager {
 protected:
     static Manager* instance;

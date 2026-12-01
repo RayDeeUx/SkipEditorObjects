@@ -1,4 +1,6 @@
 # SkipEditorObjects Changelog
+## v1.2.6
+- 2.2091 as a game update was a net negative.
 ## v1.2.5
 - Minor refactors.
 ## v1.2.4
