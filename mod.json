@@ -67,7 +67,7 @@
 		"iandyhd3.hideeditorobjects": ">=1.0.0"
 	},
 	"dependencies": {
-		"alphalaneous.editortab_api": "3.0.0-beta.8"
+		"alphalaneous.editortab_api": "3.0.0-beta.9"
 	},
 	"issues": {
 		"url": "https://discord.com/channels/911701438269386882/1205523212444639292",
