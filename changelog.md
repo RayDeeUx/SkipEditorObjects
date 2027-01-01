@@ -1,4 +1,6 @@
 # SkipEditorObjects Changelog
+## v1.2.7
+- Fix an oversight with the  `Do Not Skip Unlisted Objects`  setting caused by the technical changes made in v1.2.6.
 ## v1.2.6
 - 2.2091 as a game update was a net negative.
 - Due to technical changes, EditorTab API is now required to use this mod.
