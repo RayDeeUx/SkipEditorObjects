@@ -12,8 +12,7 @@ namespace Utils {
 			objID = geode::utils::string::replace(geode::utils::string::replace(geode::utils::string::replace(objID, "\n", ""), " ", ""), "\r", "");
 			if (!std::ranges::all_of(objID, [](auto c) { return std::isdigit(c); })) continue;
 			if (const int element = geode::utils::numFromString<int>(objID).unwrapOr(-1); element != -1 && (!geode::Mod::get()->getSettingValue<bool>("doNotSkipUnlistedObjects") || !std::binary_search(unlistedObjects.begin(), unlistedObjects.end(), element))) {
-					manager->theIDs.insert(element);
-				}
+				manager->theIDs.insert(element);
 			}
 		}
 		const std::string& extraVerb = LevelEditorLayer::get() ? "Reload" : "Enter";
